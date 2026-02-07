@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor para Evelin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffebee 0%, #fce4ec 50%, #f3e5f5 100%);
+            color: #5d4037;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #d81b60;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #8d6e63;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .heart-separator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .heart-separator i {
+            color: #e91e63;
+            font-size: 1.8rem;
+            margin: 0 15px;
+        }
+        
+        .heart-separator::before,
+        .heart-separator::after {
+            content: "";
+            height: 2px;
+            width: 150px;
+            background: linear-gradient(to right, transparent, #e91e63, transparent);
+        }
+        
+        .letter-container {
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 60px 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            z-index: 1;
+            margin-bottom: 40px;
+        }
+        
+        .letter-container::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(216, 27, 96, 0.1);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+        
+        .letter-content {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .letter-content p {
+            margin-bottom: 25px;
+            text-indent: 30px;
+        }
+        
+        .highlight {
+            color: #d81b60;
+            font-weight: bold;
+            font-style: italic;
+        }
+        
+        .dedication {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #d81b60;
+            margin-top: 50px;
+            padding-right: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(216, 27, 96, 0.3);
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(232, 30, 99, 0.3);
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+                opacity: 1;
+            }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #8d6e63;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(232, 30, 99, 0.2);
+        }
+        
+        .envelope-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #d81b60;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 100;
+        }
+        
+        .envelope-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .romantic-decoration {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            padding: 0 20px;
+        }
+        
+        .decoration-left, .decoration-right {
+            font-size: 2rem;
+            color: #e91e63;
+            opacity: 0.6;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .letter-content {
+                font-size: 1.2rem;
+            }
+            
+            .dedication {
+                font-size: 2.2rem;
+            }
+            
+            .letter-container {
+                padding: 40px 30px;
+            }
+            
+            .heart-separator::before,
+            .heart-separator::after {
+                width: 80px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .letter-container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .dedication {
+                font-size: 1.8rem;
+                padding-right: 15px;
+            }
+            
+            .heart-separator::before,
+            .heart-separator::after {
+                width: 50px;
+            }
+            
+            .romantic-decoration {
+                padding: 0;
+            }
+            
+            .decoration-left, .decoration-right {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="floating-hearts"></div>
+    
+    <!-- Contenedor principal -->
+    <div class="container">
+        <header class="header">
+            <h1>Carta de Amor</h1>
+            <div class="subtitle">Palabras que nacen desde lo más profundo de mi corazón</div>
+            
+            <div class="heart-separator">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+        </header>
+        
+        <!-- Decoración romántica -->
+        <div class="romantic-decoration">
+            <div class="decoration-left">
+                <i class="fas fa-heart"></i> <i class="fas fa-feather-alt"></i>
+            </div>
+            <div class="decoration-right">
+                <i class="fas fa-star"></i> <i class="fas fa-heart"></i>
+            </div>
+        </div>
+        
+        <!-- Contenedor de la carta -->
+        <div class="letter-container">
+            <div class="letter-content">
+                Solo quiero recordarte algo,eres la niña más hermosa y tierna que pudo cruzarse en mi vida y estoy tan agradecido de que me dejes compartir tu vida conmigo.
+                
+                Te quiero, te amo muchísimo.Amo tu forma de ser, tu manera de ver el mundo y los momentos que compartimos hacen que mi vida sea más bonita de lo que imaginas.
+                
+                Me encanta poder hablar contigo, reírnos de cosas simples y saber que pase lo que pase, estás ahí. Eres de esas personas que dejan huella sin darse cuenta, y yo me siento muy afortunado de tenerte en mi vida. A tu lado, todo se siente mejor y más real.
+                
+                No sé qué nos depare el futuro, pero sí sé que hoy valoro cada recuerdo contigo y cada instante que construimos. Gracias por ser tú, por tu cariño y por todo lo que aportas a mi vida.
+            </div>
+            
+            <div class="dedication">
+                Para Evelin Bricia Corona García
+“EL AMOR DE MI VIDA💕”
+            </div>
+        </div>
+        
+        <div class="footer">
+            Hecho con <i class="fas fa-heart" style="color: #e91e63;"></i> para ti, mi amor.
+        </div>
+    </div>
+    
+    <!-- Icono de sobre -->
+    <div class="envelope-icon" id="envelope-icon">
+        <i class="fas fa-envelope"></i>
+    </div>
+    
+    <script>
+        // Generar corazones flotantes
+        const floatingHearts = document.getElementById('floating-hearts');
+        const heartsCount = 25;
+        
+        for (let i = 0; i < heartsCount; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            
+            // Posición aleatoria
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = 3 + Math.random() * 4;
+            
+            heart.style.left = `${left}%`;
+            heart.style.top = `${top}%`;
+            heart.style.animationDelay = `${delay}s`;
+            heart.style.animationDuration = `${duration}s`;
+            
+            // Tamaño aleatorio
+            const size = 0.5 + Math.random() * 1.5;
+            heart.style.fontSize = `${size}rem`;
+            
+            floatingHearts.appendChild(heart);
+        }
+        
+        // Efecto al hacer clic en el sobre
+        const envelopeIcon = document.getElementById('envelope-icon');
+        
+        envelopeIcon.addEventListener('click', function() {
+            // Crear efecto de confeti de corazones
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                // Posición cerca del icono
+                heart.style.left = `calc(95% - ${Math.random() * 50}px)`;
+                heart.style.top = `calc(90% - ${Math.random() * 50}px)`;
+                heart.style.position = 'fixed';
+                heart.style.color = '#d81b60';
+                heart.style.fontSize = `${1 + Math.random() * 1.5}rem`;
+                heart.style.zIndex = '1000';
+                heart.style.animation = `float ${1 + Math.random() * 2}s ease-out forwards`;
+                
+                document.body.appendChild(heart);
+                
+                // Eliminar después de la animación
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }
+            
+            // Mostrar mensaje
+            alert("Esta carta es solo para ti, mi amor. Cada palabra está escrita con todo mi cariño. ❤️");
+        });
+        
+        // Efecto de tipeo para la carta
+        const letterContent = document.querySelector('.letter-content');
+        const originalText = letterContent.innerHTML;
+        
+        // Limpiar el contenido inicial
+        letterContent.innerHTML = '';
+        
+        // Función para simular tipeo
+        function typeWriter(element, text, speed = 30) {
+            let i = 0;
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            // Iniciar después de un breve retraso
+            setTimeout(type, 500);
+        }
+        
+        // Iniciar efecto de tipeo
+        window.addEventListener('load', function() {
+            typeWriter(letterContent, originalText, 20);
+        });
+    </script>
+</body>
+</html>
